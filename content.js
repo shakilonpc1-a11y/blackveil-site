@@ -128,7 +128,8 @@ window.CONTENT = {
           { title: "Him & I",             artist: "G-Eazy, Halsey",             src: "songs/him-and-i.mp3" },
           { title: "After Dark",          artist: "Mr.Kitty",                   src: "songs/after-dark.mp3" },
           { title: "Sweater Weather",     artist: "The Neighbourhood",          src: "songs/sweater-weather.mp3" },
-          { title: "MIDDLE OF THE NIGHT", artist: "Elley Duhé",                 src: "songs/middle-of-the-night.mp3" }
+          { title: "MIDDLE OF THE NIGHT", artist: "Elley Duhé",                 src: "songs/middle-of-the-night.mp3" },
+          { title: "Nuts",                artist: "Lil Peep",                    src: "songs/nuts.mp3" }
         ],
 
   /* ----- CLOSING ----- */
