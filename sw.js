@@ -3,7 +3,7 @@
    on the next load instead of being hidden by the old copy.
    Images, songs and icons are served from cache first (they never change). */
 
-const CACHE = 'blackveil-v23';
+const CACHE = 'blackveil-v24';
 
 const CORE = [
   './',
@@ -32,6 +32,13 @@ self.addEventListener('activate', (e) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window' }))
+      .then((list) => {
+        /* a visitor still on the old worker gets moved to the new build straight away */
+        list.forEach((client) => {
+          try { client.navigate(client.url); } catch (e) {}
+        });
+      })
   );
 });
 
