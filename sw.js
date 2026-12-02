@@ -3,7 +3,7 @@
    time they are used, so the site keeps working without internet.
    Bump CACHE when you change index.html so phones pick up the new version. */
 
-const CACHE = 'blackveil-v20';
+const CACHE = 'blackveil-v22';
 
 const CORE = [
   './',
@@ -15,8 +15,6 @@ const CORE = [
   './icon-512.png',
   './favicon-32.png',
   './maskable-512.png',
-  './bg-horror-blur.jpg',
-  './bg-horror-blur-portrait.jpg',
   './blackveil-logo.jpg'
 ];
 

@@ -20,11 +20,11 @@ window.CONTENT = {
   /* ----- প্রতিটা সেকশনের শিরোনামের নিচের ছোট বাক্য -----
      কোনোটা না চাইলে "" খালি রাখুন — তখন ওটা দেখাবে না */
   leads: {
-    quotes:  "The lines I keep coming back to.",
-    songs:   "What I play when the work gets long.",
-    closing: "",
-    follow:  "Say something, or just stay close."
-  },
+      quotes:  "Written on bad days.",
+      songs:   "What I play when the work gets long.",
+      closing: "",
+      follow:  "Say something, or just stay close."
+    },
 
   /* ----- THEME / রঙ -----
      নিচের যেকোনো একটার নাম বসান:   "crimson" | "amber" | "ice" | "mono"
@@ -50,15 +50,9 @@ window.CONTENT = {
   /* ----- MOTIVATION LINES -----  যত খুশি লাইন দিতে পারেন।
      প্রতিটা লাইন একটা string, কমা দিয়ে আলাদা */
   quotesTitle: "Words I Live By",
+    /* লেখা এখন খালি — পরে যোগ করবেন (TG bot থেকে বা এখানে লিখে) */
     quotes: [
-      "You keep waiting for the perfect time.\n\nTime keeps moving without you.",
-      "Success is not luck. It’s effort, every day.",
-      "If you don’t start today, you won’t start tomorrow either.",
-      "You keep saying tomorrow, until you realize how many tomorrows you’ve already wasted.",
-      "When you have empty pockets, even a simple hello can make people think you are asking for something.",
-      "Be good — but never waste your time proving it.",
-      "If nobody wants to go with you,\n\nGo Alone."
-    ],
+  ],
 
   /* ----- MOTIVATION সেকশনের "Skip" বাটন -----
      এই লেখাটাই বাটনে দেখাবে। বাটনে চাপ দিলে motivation
@@ -144,10 +138,8 @@ window.CONTENT = {
        প্রতিটা লাইনে  handle: "@username"  যোগ করে দিলেই হবে। */
     followTitle: "Find Me",
   links: [
-        { label: "X",        name: "𝙎𝙃𝘼𝙆𝙄𝙇",   href: "https://x.com/ShakilOnX" },
-                { label: "Telegram", name: "𝙎𝙃𝘼𝙆𝙄𝙇",   href: "https://t.me/S_H_AK_I_L" },
-                { label: "Channel",  name: "𝗕𝗹𝗮𝗰𝗸𝘃𝗲𝗶𝗹", href: "https://t.me/Blackveil_Night", img: "blackveil-logo.jpg" }
-      ],
+                  { label: "Channel",  name: "𝗕𝗹𝗮𝗰𝗸𝘃𝗲𝗶𝗹", href: "https://t.me/Blackveil_Night", img: "blackveil-logo.jpg" }
+        ],
 
   /* ----- FOOTER ----- */
   footLeft: "© " + new Date().getFullYear() + " · Blackveil",
