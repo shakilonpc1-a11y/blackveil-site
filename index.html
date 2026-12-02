@@ -1285,10 +1285,24 @@
     setInterval(tick, 1000);
   })();
 
-  /* --- offline & installable (PWA) --- */
+  /* --- offline & installable (PWA) ---
+     a new deploy must win: check for a fresh worker on every load and
+     reload once when it takes over, so nobody stays on the old cache. */
   if('serviceWorker' in navigator && location.protocol === 'https:'){
     addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        try{ reg.update(); }catch(e){}
+      }).catch(function(){});
+    });
+    var bvReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(bvReloaded) return;
+      try{
+        if(sessionStorage.getItem('bv:sw')) return;
+        sessionStorage.setItem('bv:sw','1');
+      }catch(e){}
+      bvReloaded = true;
+      location.reload();
     });
   }
 

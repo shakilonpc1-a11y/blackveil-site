@@ -1,9 +1,9 @@
 /* Blackveil — offline cache
-   Core files are cached on install; songs and images are cached the first
-   time they are used, so the site keeps working without internet.
-   Bump CACHE when you change index.html so phones pick up the new version. */
+   Pages and content.js go to the network FIRST, so a new deploy shows up
+   on the next load instead of being hidden by the old copy.
+   Images, songs and icons are served from cache first (they never change). */
 
-const CACHE = 'blackveil-v22';
+const CACHE = 'blackveil-v23';
 
 const CORE = [
   './',
@@ -15,7 +15,8 @@ const CORE = [
   './icon-512.png',
   './favicon-32.png',
   './maskable-512.png',
-  './blackveil-logo.jpg'
+  './blackveil-logo.jpg',
+  './bg-horror.jpg'
 ];
 
 self.addEventListener('install', (e) => {
@@ -37,22 +38,42 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;   // let fonts / outbound links go straight to the network
 
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;   // fonts / outbound links: straight to the network
+
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
+  const isText = url.pathname.endsWith('.js') || url.pathname.endsWith('.json');
+
+  if (isPage || isText) {
+    /* network first — a fresh deploy wins, the cache is only the offline fallback */
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req).then((hit) => hit || caches.match('./index.html'))
+        )
+    );
+    return;
+  }
+
+  /* everything else: cache first, refresh in the background */
   e.respondWith(
     caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
+      const net = fetch(req).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => {
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        return new Response('', { status: 504, statusText: 'offline' });
-      });
+      }).catch(() => hit);
+      return hit || net;
     })
   );
 });
