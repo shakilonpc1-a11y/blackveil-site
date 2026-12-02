@@ -138,6 +138,7 @@ window.CONTENT = {
        প্রতিটা লাইনে  handle: "@username"  যোগ করে দিলেই হবে। */
     followTitle: "Find Me",
   links: [
+                  { label: "Telegram", name: "𝙎𝙃𝘼𝙆𝙄𝙇",   href: "https://t.me/S_H_AK_I_L" },
                   { label: "Channel",  name: "𝗕𝗹𝗮𝗰𝗸𝘃𝗲𝗶𝗹", href: "https://t.me/Blackveil_Night", img: "blackveil-logo.jpg" }
         ],
 
