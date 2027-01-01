@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#070605">
 <meta name="color-scheme" content="dark">
 <title>Blackveil · Story</title>
 <link rel="canonical" href="https://blackveil.space/">
@@ -31,7 +31,7 @@
 <link rel="preload" as="image" href="bg-horror-portrait.jpg" media="(max-width: 760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Serif+Bengali:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..800&family=Azeret+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
@@ -56,6 +56,7 @@
 </div>
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="slit" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="plate" aria-hidden="true">
   <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
@@ -190,10 +191,9 @@
   function set(id, v){ var n = $(id); if(n) n.textContent = v || ''; }
 
   var th = (typeof C.theme === 'string' && C.themes && C.themes[C.theme]) ? C.themes[C.theme] : C.theme;
-  if(th && th.accent){
+  if(th && th.accent && C.theme !== 'mono'){
     document.documentElement.style.setProperty('--hot', th.accent);
     if(th.accentRgb) document.documentElement.style.setProperty('--hot-rgb', th.accentRgb);
-    if(th.hi) document.documentElement.style.setProperty('--paper', th.hi);
   }
 
   set('kicker', C.eyebrow);
@@ -747,6 +747,21 @@
     au.addEventListener('pause', toggleChrome);
   }
   toggleChrome();
+
+  var navEl = document.getElementById('nav');
+  function placeNav(){
+    if(!navEl) return;
+    var phone = window.matchMedia('(max-width:859px)').matches;
+    if(phone){
+      if(navEl.parentNode !== document.body) document.body.appendChild(navEl);
+    } else {
+      var col = document.querySelector('.bar .col');
+      var clock = document.getElementById('clock');
+      if(col && navEl.parentNode !== col) col.insertBefore(navEl, clock);
+    }
+  }
+  placeNav();
+  addEventListener('resize', placeNav);
 
   var navs = document.querySelectorAll('#nav button');
   if(navs.length && 'IntersectionObserver' in window){
