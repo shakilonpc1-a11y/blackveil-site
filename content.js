@@ -22,14 +22,15 @@ window.CONTENT = {
   leads: {
       quotes:  "Written on bad days.",
       songs:   "What I play when the work gets long.",
+      story:   "Four chapters. No performance.",
       closing: "",
       follow:  "Say something, or just stay close."
     },
 
   /* ----- THEME / রঙ -----
      নিচের যেকোনো একটার নাম বসান:   "crimson" | "amber" | "ice" | "mono"
-     crimson = রক্ত-লাল  (এখন এটা চালু)
-     amber   = সোনালি         ice = বরফি নীল        mono = সাদা-কালো
+     crimson = রক্ত-লাল
+     amber   = সোনালি         ice = বরফি নীল        mono = সাদা-কালো  ← এখন এটা চালু
      নিজের রঙ চাইলে theme: { accent:"#d2413c", accentRgb:"210,65,60",
                              ember:"#6e1414", emberRgb:"110,20,20",
                              hi:"#ff8f7a", on:"#150404" }  এভাবে লিখুন। */
@@ -42,9 +43,8 @@ window.CONTENT = {
   },
 
   /* ----- MOTIVATION সেকশনের স্ক্রল -----
-     প্রতি লাইনে কতটুকু স্ক্রল লাগবে (স্ক্রিনের % হিসাবে)।
-     45 = এখনকার সেটিং।  কমালে (35) দ্রুত বদলাবে,
-     বাড়ালে (90) ধীরে বদলাবে — কিন্তু বেশি বাড়ালে নিচে নামতে দেরি লাগবে। */
+     লাইনগুলো এখন নিচে নিচে দেখায়। এই সংখ্যাটা রাখা আছে,
+     পুরনো নোট যেন ভাঙে না। */
   quoteScroll: 45,
 
   /* ----- MOTIVATION LINES -----  যত খুশি লাইন দিতে পারেন।
@@ -64,22 +64,22 @@ window.CONTENT = {
      ফুটে উঠবে (কোনো আলাদা scroll পদ্ধতি নেই)।
      প্রতিটা অংশ এই রকম:  { title: "ছোট শিরোনাম", text: "গল্পের অংশ" }
      যত খুশি যোগ করুন। শিরোনাম না চাইলে title বাদ দিন বা খালি রাখুন।
-     ⚠️ নিচের লেখাগুলো শুধু জায়গা ধরে রাখার জন্য — নিজের কথা দিয়ে বদলে নিন। */
+     নিজের কথা দিয়ে বদলাতে পারেন — এটাই সাইটের সবচেয়ে জরুরি লেখা। */
   story: [
     { title: "Where I came from",
-      text: "Your line goes here. Where you started, what you had, what you didn't." },
+      text: "I did not begin with a finished plan. I began with less than I wanted, and a refusal to take the short way. Self-taught. Still going. Most of the first work happened after dark, when nobody was watching and the only honest thing left was to keep going." },
     { title: "The part nobody saw",
-      text: "The months that didn't work. What broke, and what you kept doing anyway." },
+      text: "There were months that did not look like progress. Plans broke. Days went nowhere. I kept the same hours anyway — not because it was easy, but because stopping would have been the louder lie." },
     { title: "The turn",
-      text: "The decision, the person, or the moment that changed the direction of everything." },
+      text: "The change was not a miracle. It was a decision: stop waiting for the perfect hour, and move with the hour I had. Darkness is not the enemy. It is the room where the truth finally sits still." },
     { title: "Where I stand now",
-      text: "Not the finish line — just proof that the direction was right." }
+      text: "This is not the finish line. It is proof that the direction was right. The work is still unfinished, and that is the point. Patience built this. The next chapter is still being written." }
   ],
 
   /* ----- প্লেয়ার দেখাবে কি না -----
-       "visible" = প্লেয়ার + গানের তালিকা, দুইটাই দেখা যাবে
+       "visible" = প্লেয়ার + গানের তালিকা, দুইটাই দেখা যাবে  ← এখন এটা চালু
        "list"    = শুধু গানের তালিকা থাকবে; প্লেয়ার বা ভিডিও কিছুই
-                   দেখাবে না — নামে চাপ দিলেই গান বাজবে। (এখন এটা চালু)
+                   দেখাবে না — নামে চাপ দিলেই গান বাজবে।
        "hidden"  = Songs সেকশনটাই থাকবে না; শুধু বাঁ-নিচের ♪ বাটন।
        ⚠️ "list" ও "hidden" — দুইটাতেই YouTube-এর গান বাদ পড়ে,
           এবং শুধু নিজের ফাইল বা সরাসরি অডিও লিংক কাজ করে। */
