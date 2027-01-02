@@ -3,12 +3,11 @@
    on the next load instead of being hidden by the old copy.
    Images, songs and icons are served from cache first (they never change). */
 
-const CACHE = 'blackveil-v27';
+const CACHE = 'blackveil-v28';
 
 const CORE = [
   './',
   './index.html',
-  './videos.html',
   './content.js',
   './site.css',
   './manifest.json',
