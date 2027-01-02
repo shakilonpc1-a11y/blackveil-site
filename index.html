@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#070605">
+<meta name="theme-color" content="#060814">
 <meta name="color-scheme" content="dark">
 <title>Blackveil · Story</title>
 <link rel="canonical" href="https://blackveil.space/">
@@ -27,11 +27,9 @@
 <meta name="twitter:title" content="Blackveil · Story">
 <meta name="twitter:description" content="Darkness isn’t evil. It’s honest.">
 <meta name="twitter:image" content="https://blackveil.space/social.png">
-<link rel="preload" as="image" href="bg-horror.jpg" media="(min-width: 761px)">
-<link rel="preload" as="image" href="bg-horror-portrait.jpg" media="(max-width: 760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..800&family=Azeret+Mono:wght@400;500&family=Figtree:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
@@ -48,34 +46,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="bgphoto" aria-hidden="true">
-  <picture>
-    <source media="(max-width: 760px)" srcset="bg-horror-portrait.jpg">
-    <img src="bg-horror.jpg" alt="" width="2048" height="1152" decoding="async" fetchpriority="high">
-  </picture>
-</div>
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="slit" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
-<div class="plate" aria-hidden="true">
-  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-</div>
 
 <header class="bar">
   <div class="col">
     <a class="mark" id="mark" href="#top">Blackveil</a>
     <nav id="nav" aria-label="Sections"></nav>
-    <span class="clock" id="clock" title="Local time">
-      <svg class="dial" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-opacity=".26"/>
-        <line id="hHand" x1="20" y1="20" x2="20" y2="9.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line id="mHand" x1="20" y1="20" x2="20" y2="6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        <line id="sHand" x1="20" y1="20" x2="20" y2="5.2" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".8"/>
-        <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
-      </svg>
-      <b id="clockTime">--:--:--</b>
-    </span>
+    <span class="clock" id="clock" title="Local time"><b id="clockTime">--:--</b></span>
     <span class="bar-views" title="Site views">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zm0 12.5a5 5 0 110-10 5 5 0 010 10zm0-2.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>
       <b id="viewsN" class="n">—</b>
@@ -86,89 +64,91 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="col">
-    <div class="credits top">
-      <span>Est. 2020</span>
-      <i></i>
-      <span>Night programme</span>
-    </div>
+    <div class="hero-card glass">
+      <div class="credits top">
+        <span>Est. 2020</span>
+        <span>Night programme</span>
+      </div>
 
-    <h1 class="name" id="name">Blackveil</h1>
+      <h1 class="name" id="name">Blackveil</h1>
 
-    <p class="kicker" id="kicker"></p>
-    <p class="tag" id="tagline"></p>
-    <div class="facts" id="facts"></div>
+      <p class="kicker" id="kicker"></p>
+      <p class="tag" id="tagline"></p>
+      <div class="facts" id="facts"></div>
 
-    <div class="hero-actions">
-      <a class="btn" href="#sec-story">Read the story</a>
-    </div>
-
-    <div class="credits bottom">
-      <i></i>
-      <span class="scroll">Scroll</span>
-      <i></i>
+      <div class="hero-actions">
+        <a class="btn" href="#sec-story">Read the story</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="sec-words">
   <div class="col">
-    <div class="lbl" id="wordsLbl"></div>
-    <p class="lead" id="wordsLead"></p>
-    <ol class="ql" id="quotes"></ol>
-    <button class="btn ghost qskip" id="quoteSkip" type="button" hidden></button>
+    <div class="panel glass">
+      <div class="lbl" id="wordsLbl"></div>
+      <p class="lead" id="wordsLead"></p>
+      <ol class="ql" id="quotes"></ol>
+      <button class="btn ghost qskip" id="quoteSkip" type="button" hidden></button>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="sec-songs">
   <div class="col">
-    <div class="lbl" id="songsLbl"></div>
-    <p class="lead" id="songsLead"></p>
+    <div class="panel glass">
+      <div class="lbl" id="songsLbl"></div>
+      <p class="lead" id="songsLead"></p>
 
-    <div class="dock" id="dock">
-      <div class="dock-row">
-        <div class="disc" aria-hidden="true"><span></span></div>
-        <div class="now"><b id="npTitle"></b><i id="npArtist"></i></div>
-        <div class="ctl">
-          <button id="prev" type="button" aria-label="Previous track"><svg viewBox="0 0 16 16"><path d="M5 3h2v10H5zM13 3v10L7 8z"/></svg></button>
+      <div class="dock glass" id="dock">
+        <div class="dock-row">
           <button id="toggle" class="pl" type="button" aria-label="Play"></button>
-          <button id="next" type="button" aria-label="Next track"><svg viewBox="0 0 16 16"><path d="M9 3h2v10H9zM3 3l6 5-6 5z"/></svg></button>
+          <div class="now"><b id="npTitle"></b><i id="npArtist"></i></div>
+          <div class="ctl">
+            <button id="prev" type="button" aria-label="Previous track"><svg viewBox="0 0 16 16"><path d="M5 3h2v10H5zM13 3v10L7 8z"/></svg></button>
+            <button id="next" type="button" aria-label="Next track"><svg viewBox="0 0 16 16"><path d="M9 3h2v10H9zM3 3l6 5-6 5z"/></svg></button>
+          </div>
         </div>
+        <div class="seek">
+          <span id="tCur">0:00</span>
+          <button class="track" id="seek" type="button" aria-label="Seek"><span class="fill" id="fill"></span><span class="knob" id="knob"></span></button>
+          <span id="tDur">0:00</span>
+        </div>
+        <a class="ytcard" id="ytOpen" href="#" target="_blank" rel="noopener" hidden>▶</a>
       </div>
-      <div class="seek">
-        <span id="tCur">0:00</span>
-        <button class="track" id="seek" type="button" aria-label="Seek"><span class="fill" id="fill"></span><span class="knob" id="knob"></span></button>
-        <span id="tDur">0:00</span>
-      </div>
-      <a class="ytcard" id="ytOpen" href="#" target="_blank" rel="noopener" hidden>▶</a>
-    </div>
 
-    <ul class="tr" id="tracks"></ul>
+      <ul class="tr" id="tracks"></ul>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="sec-story">
   <div class="col">
-    <div class="lbl" id="storyLbl"></div>
-    <p class="lead" id="storyLead"></p>
-    <div class="story" id="storyList"></div>
-    <p id="closingLine"></p>
+    <div class="panel glass">
+      <div class="lbl" id="storyLbl"></div>
+      <p class="lead" id="storyLead"></p>
+      <div class="story" id="storyList"></div>
+      <p id="closingLine"></p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer id="foot">
-  <div class="col foot-inner">
-    <p class="foot-head" id="footHead"></p>
-    <p class="foot-lead" id="footLead"></p>
-    <div class="foot-links" id="footLinks"></div>
-    <div class="foot-bottom">
-      <span id="footLeft"></span>
-      <span id="footRight"></span>
+  <div class="col">
+    <div class="panel glass foot-inner">
+      <p class="foot-head" id="footHead"></p>
+      <p class="foot-lead" id="footLead"></p>
+      <div class="foot-links" id="footLinks"></div>
+      <div class="foot-bottom">
+        <span id="footLeft"></span>
+        <span id="footRight"></span>
+      </div>
     </div>
   </div>
 </footer>
 
-<div class="mini" id="mini" hidden>
+<div class="mini glass" id="mini" hidden>
   <div class="now"><b id="miniTitle"></b><i id="miniArtist"></i></div>
   <div class="ctl">
     <button id="miniToggle" class="pl" type="button" aria-label="Play"></button>
@@ -605,11 +585,10 @@
     var veil = document.createElement('div');
     veil.className = 'veil';
     veil.setAttribute('aria-hidden','true');
-    veil.innerHTML = '<div class="half l"></div><div class="half r"></div><div class="seam"></div>';
     document.body.appendChild(veil);
     requestAnimationFrame(function(){
-      setTimeout(function(){ document.body.classList.add('ready'); }, 80);
-      setTimeout(function(){ if(veil.parentNode) veil.parentNode.removeChild(veil); }, 1400);
+      setTimeout(function(){ document.body.classList.add('ready'); }, 40);
+      setTimeout(function(){ if(veil.parentNode) veil.parentNode.removeChild(veil); }, 700);
     });
   } else {
     document.body.classList.add('ready');
@@ -637,15 +616,12 @@
     function pad(n){ return (n < 10 ? '0' : '') + n; }
     function tick(){
       var d = new Date();
-      var hh = d.getHours(), mm = d.getMinutes(), ss = d.getSeconds();
+      var hh = d.getHours(), mm = d.getMinutes();
       var h12 = hh % 12; if(h12 === 0) h12 = 12;
-      out.textContent = pad(h12) + ':' + pad(mm) + ':' + pad(ss) + ' ' + (hh < 12 ? 'AM' : 'PM');
-      if(sH) sH.style.transform = 'rotate(' + (ss * 6) + 'deg)';
-      if(mH) mH.style.transform = 'rotate(' + (mm * 6 + ss * 0.1) + 'deg)';
-      if(hH) hH.style.transform = 'rotate(' + ((hh % 12) * 30 + mm * 0.5) + 'deg)';
+      out.textContent = pad(h12) + ':' + pad(mm) + ' ' + (hh < 12 ? 'AM' : 'PM');
     }
     tick();
-    setInterval(tick, 1000);
+    setInterval(tick, 15000);
   })();
 
   if('serviceWorker' in navigator && location.protocol === 'https:'){
