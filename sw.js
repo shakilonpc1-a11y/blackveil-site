@@ -3,7 +3,7 @@
    on the next load instead of being hidden by the old copy.
    Images, songs and icons are served from cache first (they never change). */
 
-const CACHE = 'blackveil-v28';
+const CACHE = 'blackveil-v29';
 
 const CORE = [
   './',
@@ -18,9 +18,7 @@ const CORE = [
   './favicon-32.png',
   './maskable-512.png',
   './blackveil-logo.jpg',
-  './social.png',
-  './bg-horror.jpg',
-  './bg-horror-portrait.jpg'
+  './social.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -81,7 +79,36 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       }).catch(() => hit);
-      return hit || net;
+      return hit ? ranged(req, hit) : net;
     })
   );
 });
+
+function ranged(req, res) {
+  const range = req.headers.get('range');
+  if (!range || !res || res.status !== 200) return Promise.resolve(res);
+  return res.arrayBuffer().then((buf) => {
+    const size = buf.byteLength;
+    const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+    if (!m || !size) return res;
+    let start = m[1] ? parseInt(m[1], 10) : 0;
+    let end = m[2] ? parseInt(m[2], 10) : size - 1;
+    if (!m[1] && m[2]) {
+      start = Math.max(size - parseInt(m[2], 10), 0);
+      end = size - 1;
+    }
+    if (start >= size) {
+      return new Response(null, {
+        status: 416,
+        headers: { 'Content-Range': 'bytes */' + size }
+      });
+    }
+    end = Math.min(end, size - 1);
+    const slice = buf.slice(start, end + 1);
+    const headers = new Headers(res.headers);
+    headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+    headers.set('Content-Length', String(slice.byteLength));
+    headers.set('Accept-Ranges', 'bytes');
+    return new Response(slice, { status: 206, statusText: 'Partial Content', headers: headers });
+  });
+}
