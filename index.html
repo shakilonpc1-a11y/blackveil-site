@@ -56,7 +56,6 @@
 </div>
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
-<div class="slit" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="plate" aria-hidden="true">
   <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
@@ -124,22 +123,27 @@
     <div class="lbl" id="songsLbl"></div>
     <p class="lead" id="songsLead"></p>
 
-    <div class="dock" id="dock">
-      <div class="dock-row">
-        <div class="disc" aria-hidden="true"><span></span></div>
+    <div class="dock album" id="dock">
+      <div class="album-art">
+        <img src="blackveil-logo.jpg" alt="" width="640" height="640">
+        <div class="eq album-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="album-body">
+        <p class="album-kicker">Blackveil · original soundtrack</p>
+        <p class="album-state" id="npState">Ready</p>
         <div class="now"><b id="npTitle"></b><i id="npArtist"></i></div>
         <div class="ctl">
           <button id="prev" type="button" aria-label="Previous track"><svg viewBox="0 0 16 16"><path d="M5 3h2v10H5zM13 3v10L7 8z"/></svg></button>
           <button id="toggle" class="pl" type="button" aria-label="Play"></button>
           <button id="next" type="button" aria-label="Next track"><svg viewBox="0 0 16 16"><path d="M9 3h2v10H9zM3 3l6 5-6 5z"/></svg></button>
         </div>
+        <div class="seek">
+          <span id="tCur">0:00</span>
+          <button class="track" id="seek" type="button" aria-label="Seek"><span class="fill" id="fill"></span><span class="knob" id="knob"></span></button>
+          <span id="tDur">0:00</span>
+        </div>
+        <a class="ytcard" id="ytOpen" href="#" target="_blank" rel="noopener" hidden>▶</a>
       </div>
-      <div class="seek">
-        <span id="tCur">0:00</span>
-        <button class="track" id="seek" type="button" aria-label="Seek"><span class="fill" id="fill"></span><span class="knob" id="knob"></span></button>
-        <span id="tDur">0:00</span>
-      </div>
-      <a class="ytcard" id="ytOpen" href="#" target="_blank" rel="noopener" hidden>▶</a>
     </div>
 
     <ul class="tr" id="tracks"></ul>
@@ -169,7 +173,9 @@
 </footer>
 
 <div class="mini" id="mini" hidden>
+  <img class="mini-art" src="blackveil-logo.jpg" alt="" width="44" height="44">
   <div class="now"><b id="miniTitle"></b><i id="miniArtist"></i></div>
+  <div class="eq mini-eq" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="ctl">
     <button id="miniToggle" class="pl" type="button" aria-label="Play"></button>
   </div>
@@ -301,20 +307,25 @@
     set('miniTitle', t.title || '');
     set('miniArtist', t.artist || '');
   }
-  function select(i, autoplay){
-    if(i < 0 || i >= songs.length) return;
-    cur = i;
-    var t = songs[i];
+  function paintRows(){
+    var live = !!(audio && !audio.paused && songs[cur] && songs[cur].src);
     rows.forEach(function(b, j){
-      b.setAttribute('aria-current', j === i ? 'true' : 'false');
+      b.setAttribute('aria-current', j === cur ? 'true' : 'false');
       var nb = b.children[0];
       var num = ('0'+(j+1)).slice(-2);
-      if(j === i && t.src){
+      if(j === cur && live){
         nb.innerHTML = num + '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
       } else {
         nb.textContent = num;
       }
     });
+    set('npState', live ? 'Now playing' : (cur > -1 ? 'Selected' : 'Ready'));
+  }
+  function select(i, autoplay){
+    if(i < 0 || i >= songs.length) return;
+    cur = i;
+    var t = songs[i];
+    paintRows();
     set('npTitle', t.title || '');
     set('npArtist', t.artist || '');
     paintMini();
@@ -379,13 +390,24 @@
       var li = document.createElement('li');
       var b = document.createElement('button');
       b.type = 'button';
-      b.innerHTML = '<span class="n"></span><span class="t"></span><span class="a"></span>';
+      b.innerHTML = '<span class="n"></span><span class="t"></span><span class="a"></span><span class="d"></span>';
       b.children[0].textContent = ('0'+(i+1)).slice(-2);
       b.children[1].textContent = t.title || '';
       b.children[2].textContent = t.artist || '';
+      b.children[3].textContent = t.duration || '–:––';
       if(!t.src && !t.youtube) b.children[2].innerHTML = '<span class="miss">NO FILE</span>';
       b.addEventListener('click', function(){ select(i, true); });
       li.appendChild(b); ul.appendChild(li); rows.push(b);
+      if(t.src && !t.duration){
+        (function(btn, src){
+          var probe = new Audio();
+          probe.preload = 'metadata';
+          probe.addEventListener('loadedmetadata', function(){
+            if(isFinite(probe.duration) && probe.duration > 0) btn.children[3].textContent = fmt(probe.duration);
+          });
+          probe.src = src;
+        })(b, t.src);
+      }
     });
     if(songs.length) select(0, false);
   }
@@ -397,11 +419,13 @@
     audio.addEventListener('play',  function(){
       setPlaying(true);
       document.body.classList.add('playing');
+      paintRows();
       if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
     });
     audio.addEventListener('pause', function(){
       setPlaying(false);
       document.body.classList.remove('playing');
+      paintRows();
       if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     });
     audio.addEventListener('ended', function(){
